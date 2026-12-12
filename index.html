@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fighting Irish Analytics</title><style>body{font:16px system-ui;background:#f2f5f3;color:#18332a;margin:0}main{max-width:850px;margin:auto;padding:16px}header{background:#123e30;color:white;padding:20px}h1{font-size:25px;margin:0}h2{font-size:18px}section{background:white;border:1px solid #dce5df;border-radius:14px;padding:16px;margin:12px 0}button,input,select{font:inherit;padding:10px;border:1px solid #b7c9bf;border-radius:8px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#176347;color:white}button:disabled{opacity:.4}video{width:100%;background:#111;border-radius:8px;max-height:440px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.score{display:flex;justify-content:space-around;text-align:center}.score b{display:block;font-size:36px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:right;padding:8px 5px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}small{color:#52665d}label{display:block;margin:8px 0}#status{min-height:24px}input[type=file]{max-width:90%}button:focus-visible{outline:3px solid #daac36;outline-offset:2px}.monitor{position:relative;background:#111;border-radius:8px;overflow:hidden}.monitor video{display:block;width:100%;height:auto;max-height:none;min-height:80px;border-radius:0}.monitor canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ai-panel{border:1px solid #b7c9bf;background:#f2f8f4;border-radius:10px;padding:12px;margin-top:14px}.ai-panel h3{margin:0 0 5px;font-size:17px}.ai-panel p{margin:8px 0}.ai-panel label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.ai-counts{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.ai-counts strong{font-size:20px;display:block}.ai-counts>div{flex:1;min-width:65px}#aiStatus{min-height:22px;font-weight:600;font-size:14px}#confidence{width:100px;max-width:40%;padding:0}details{font-size:13px;margin:8px 0}summary{cursor:pointer}button:disabled{cursor:not-allowed} .monitor canvas{z-index:2}.tracking-tools{display:grid;gap:8px}.tracking-tools .buttons{margin:2px 0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#e5efe8;padding:8px;border-radius:8px;font-size:12px}.metrics strong{display:block;font-size:18px}.region-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px}.region-controls label{display:block;margin:2px;font-size:12px}.region-controls input{display:block;width:92%;padding:0}.track-list{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.track-list button{font-size:13px;border-left:4px solid var(--team,#aaa);padding:7px}.track-list button.selected{background:#123e30;color:white}.assign-panel{padding:8px;background:#fff;border-radius:8px;border:1px solid #dce5df}.assign-panel input,.assign-panel select{box-sizing:border-box;max-width:100%}.snapshot{cursor:crosshair;width:100%;height:auto;border-radius:8px;background:#222;display:block}.snapshot[hidden]{display:none}.monitor canvas[hidden]{display:none}.small-note{font-size:12px;color:#52665d}.region-controls input:disabled{opacity:.5}#trackStatus{font-size:14px;font-weight:600}#assignFeedback{min-height:16px}#snapshotInfo{display:block;margin:5px 0}.tracking-tools button{min-height:42px}@media(max-width:400px){.metrics strong{font-size:15px}.metrics{font-size:11px}.ai-panel{padding:10px}} .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setup-grid label{display:block}.setup-grid select{width:100%}.roster-row{display:grid;grid-template-columns:62px 68px 1fr;gap:6px;align-items:center;margin:6px 0}.roster-row input{min-width:0;width:100%;box-sizing:border-box;padding:8px}.ocr-panel{margin-top:8px;border-top:1px solid #dce5df;padding-top:8px}.ocr-preview{display:block;width:min(100%,220px);height:auto;margin:6px auto;background:#ddd;border:1px solid #bbc9c1;border-radius:5px}.ocr-preview[hidden]{display:none}.hint{font-size:12px;color:#52665d}.legend .dot{border:1px solid #53665b}.ai-panel select{max-width:100%;box-sizing:border-box}.ocr-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.ocr-grid label{display:block;font-size:12px}.ocr-grid input{display:block;padding:0;width:95%} </style><header><h1>Fighting Irish Analytics</h1>Postgame film review · v0.5.1 · Playback repair</header><main><section><div class="score"><div>Fighting Irish<b id="home">0</b></div><div>Opponent<b id="away">0</b></div></div><small>Score from logged events only</small></section><section><h2>1 · Game film</h2><input id="file" type="file" accept="video/*"><p><small>Choose your DJI clip. Video stays on this device.</small></p><div class="monitor"><video id="video" controls playsinline webkit-playsinline preload="metadata"></video><canvas id="overlay" hidden aria-hidden="true"></canvas></div><div class="buttons"><button id="playToggle" class="primary" type="button" disabled>Play video</button><button id="recoverVideo" type="button" disabled>Recover video</button><button onclick="seek(-5)">−5 sec</button><button onclick="seek(5)">+5 sec</button><button onclick="video.playbackRate=.5">½ speed</button><button onclick="video.playbackRate=1">Normal</button></div><div id="clock">00:00</div><p id="videoStatus" role="status">Choose a video to begin.</p><small id="mediaDetails" aria-live="polite">Local playback · AI remains off until started.</small><label><input type="checkbox" id="liveOverlay"> Show live AI boxes over video (optional; exact AI snapshots still work)</label>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fighting Irish Analytics</title><style>body{font:16px system-ui;background:#f2f5f3;color:#18332a;margin:0}main{max-width:850px;margin:auto;padding:16px}header{background:#123e30;color:white;padding:20px}h1{font-size:25px;margin:0}h2{font-size:18px}section{background:white;border:1px solid #dce5df;border-radius:14px;padding:16px;margin:12px 0}button,input,select{font:inherit;padding:10px;border:1px solid #b7c9bf;border-radius:8px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#176347;color:white}button:disabled{opacity:.4}video{width:100%;background:#111;border-radius:8px;max-height:440px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.score{display:flex;justify-content:space-around;text-align:center}.score b{display:block;font-size:36px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:right;padding:8px 5px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}small{color:#52665d}label{display:block;margin:8px 0}#status{min-height:24px}input[type=file]{max-width:90%}button:focus-visible{outline:3px solid #daac36;outline-offset:2px}.monitor{position:relative;background:#111;border-radius:8px;overflow:hidden}.monitor video{display:block;width:100%;height:auto;max-height:none;min-height:80px;border-radius:0}.monitor canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ai-panel{border:1px solid #b7c9bf;background:#f2f8f4;border-radius:10px;padding:12px;margin-top:14px}.ai-panel h3{margin:0 0 5px;font-size:17px}.ai-panel p{margin:8px 0}.ai-panel label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.ai-counts{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.ai-counts strong{font-size:20px;display:block}.ai-counts>div{flex:1;min-width:65px}#aiStatus{min-height:22px;font-weight:600;font-size:14px}#confidence{width:100px;max-width:40%;padding:0}details{font-size:13px;margin:8px 0}summary{cursor:pointer}button:disabled{cursor:not-allowed} .monitor canvas{z-index:2}.tracking-tools{display:grid;gap:8px}.tracking-tools .buttons{margin:2px 0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#e5efe8;padding:8px;border-radius:8px;font-size:12px}.metrics strong{display:block;font-size:18px}.region-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px}.region-controls label{display:block;margin:2px;font-size:12px}.region-controls input{display:block;width:92%;padding:0}.track-list{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.track-list button{font-size:13px;border-left:4px solid var(--team,#aaa);padding:7px}.track-list button.selected{background:#123e30;color:white}.assign-panel{padding:8px;background:#fff;border-radius:8px;border:1px solid #dce5df}.assign-panel input,.assign-panel select{box-sizing:border-box;max-width:100%}.snapshot{cursor:crosshair;width:100%;height:auto;border-radius:8px;background:#222;display:block}.snapshot[hidden]{display:none}.monitor canvas[hidden]{display:none}.small-note{font-size:12px;color:#52665d}.region-controls input:disabled{opacity:.5}#trackStatus{font-size:14px;font-weight:600}#assignFeedback{min-height:16px}#snapshotInfo{display:block;margin:5px 0}.tracking-tools button{min-height:42px}@media(max-width:400px){.metrics strong{font-size:15px}.metrics{font-size:11px}.ai-panel{padding:10px}} .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setup-grid label{display:block}.setup-grid select{width:100%}.roster-row{display:grid;grid-template-columns:62px 68px 1fr;gap:6px;align-items:center;margin:6px 0}.roster-row input{min-width:0;width:100%;box-sizing:border-box;padding:8px}.ocr-panel{margin-top:8px;border-top:1px solid #dce5df;padding-top:8px}.ocr-preview{display:block;width:min(100%,220px);height:auto;margin:6px auto;background:#ddd;border:1px solid #bbc9c1;border-radius:5px}.ocr-preview[hidden]{display:none}.hint{font-size:12px;color:#52665d}.legend .dot{border:1px solid #53665b}.ai-panel select{max-width:100%;box-sizing:border-box}.ocr-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.ocr-grid label{display:block;font-size:12px}.ocr-grid input{display:block;padding:0;width:95%} </style><header><h1>Fighting Irish Analytics</h1>Postgame film review · v0.6 · Court & tracking calibration</header><main><section><div class="score"><div>Fighting Irish<b id="home">0</b></div><div>Opponent<b id="away">0</b></div></div><small>Score from logged events only</small></section><section><h2>1 · Game film</h2><input id="file" type="file" accept="video/*"><p><small>Choose your DJI clip. Video stays on this device.</small></p><div class="monitor"><video id="video" controls playsinline webkit-playsinline preload="metadata"></video><canvas id="overlay" hidden aria-hidden="true"></canvas></div><div class="buttons"><button id="playToggle" class="primary" type="button" disabled>Play video</button><button id="recoverVideo" type="button" disabled>Recover video</button><button onclick="seek(-5)">−5 sec</button><button onclick="seek(5)">+5 sec</button><button onclick="video.playbackRate=.5">½ speed</button><button onclick="video.playbackRate=1">Normal</button></div><div id="clock">00:00</div><p id="videoStatus" role="status">Choose a video to begin.</p><small id="mediaDetails" aria-live="polite">Local playback · AI remains off until started.</small><label><input type="checkbox" id="liveOverlay"> Show live AI boxes over video (optional; exact AI snapshots still work)</label>
 <div class="ai-panel"><h3>AI player identification · Beta</h3><small>Follow detected people across sampled frames. IDs are temporary and may switch. Color estimates are not verified teams. Percentages on boxes are person-detection confidence, not team or identity confidence.</small>
 <details open id="setup"><summary>Game setup · teams and private roster</summary>
 <div class="setup-grid"><label>Fighting Irish uniform<select id="homeColor"></select></label><label>Opponent uniform<select id="awayColor"></select></label></div>
@@ -9,14 +9,22 @@
 <div class="tracking-tools">
 <div class="buttons"><button class="primary" id="startTrack" disabled>Start AI tracking</button><button id="stopTrack" disabled>Stop tracking</button><button id="resetTrack" disabled>Reset IDs</button></div>
 <div id="trackStatus" role="status">Tracking off</div>
-<label>Detection mode <select id="detectMode"><option value="full">Full frame · faster</option><option value="court" selected>Court focus · 2 overlapping crops</option></select></label>
+<label>Detection mode <select id="detectMode"><option value="full" selected>Full frame · faster</option><option value="court">Court focus · 2 overlapping crops</option></select></label>
 <small>For court focus, set the court region below or use the default middle of the frame. The detector merges overlapping boxes. Two passes may be slower.</small>
-<label><input type="checkbox" id="ballEnabled" checked> Detect possible basketballs</label>
+<label><input type="checkbox" id="ballEnabled"> Detect possible basketballs</label>
 <label>Ball sensitivity <input type="range" id="ballThreshold" min="0.1" max="0.6" step="0.05" value="0.20"><output id="ballThresholdVal">20%</output></label><small id="ballStatus" role="status">No ball scan yet. Candidates may be other round objects; verify visually.</small>
-<label>Scan interval <select id="scanInterval"><option value="250">Fast (0.25 s)</option><option value="500" selected>Balanced (0.5 s)</option><option value="1000">Battery saver (1 s)</option></select></label>
-<div class="metrics"><div><strong id="metricMs">–</strong>Last scan</div><div><strong id="metricFps">–</strong>Scans/sec</div><div><strong id="metricLag">–</strong>Video lag</div><div><strong id="metricBackend">–</strong>Backend</div><div><strong id="metricScans">0</strong>Scans</div><div><strong id="metricActive">0</strong>Visible IDs</div></div>
+<label>Scan interval <select id="scanInterval"><option value="250">Fast (0.25 s)</option><option value="500">Balanced (0.5 s)</option><option value="1000" selected>Battery saver (1 s)</option></select></label>
+<div class="metrics"><div><strong id="metricMs">–</strong>Last scan</div><div><strong id="metricFps">–</strong>Scans/sec</div><div><strong id="metricLag">–</strong>Video lag</div><div><strong id="metricBackend">–</strong>Backend</div><div><strong id="metricScans">0</strong>Scans</div><div><strong id="metricActive">0</strong>Visible IDs</div><div><strong id="metricNew">0</strong>New IDs</div><div><strong id="metricRetained">0</strong>Matched this scan</div></div>
 <small>Scan rate depends on device speed. Playback at ½ speed may improve matching. Live boxes are approximate; the last scanned frame below is exact.</small>
-<details><summary>Filter court region (optional)</summary>
+<details id="courtSetup"><summary>Calibrate court &amp; uniform colors</summary>
+<p><small>Pause on a clear frame. Capture a setup image, then tap the corners of the playable floor in order (clockwise or counterclockwise). Keep spectators and benches outside. A fixed outline must be redrawn if the camera moves.</small></p>
+<div class="buttons"><button id="captureSetup" type="button">Capture setup frame</button><button id="beginCourt" type="button" disabled>Mark court corners</button><button id="finishCourt" type="button" disabled>Save court outline</button><button id="clearCourt" type="button">Clear outline</button></div>
+<label><input type="checkbox" id="setupZoom"> Enlarge setup image (scroll sideways to reach jersey)</label><div class="scroll"><canvas id="setupFrame" class="snapshot" hidden aria-label="Court and uniform calibration image"></canvas></div>
+<small id="courtNote" role="status">No custom court outline. Optional rectangle below remains available.</small>
+<p><small>Uniform calibration: choose a team, then tap a plain patch of its jersey (not the number, face or background). Capture and sample several different frames for better results. Samples are kept in this session only.</small></p>
+<div class="buttons"><button id="sampleIrish" type="button" disabled>Sample Irish jersey</button><button id="sampleOpponent" type="button" disabled>Sample opponent jersey</button><button id="clearSamples" type="button">Clear color samples</button></div>
+<small id="sampleNote" role="status">Irish: 0 samples · Opponent: 0 samples</small>
+<hr><small>Optional rectangular bounds (used only without a custom court outline).</small>
 <label><input type="checkbox" id="regionEnabled"> Limit detections to this region</label>
 <div class="region-controls">
 <label>Left <output id="leftVal">0%</output><input id="regionLeft" type="range" min="0" max="100" value="0"></label>
@@ -26,8 +34,8 @@
 </div><button id="regionReset" type="button">Full frame</button>
 <small>Dashed blue rectangle is the region. A detection is included if its bottom-center is inside. Adjust as the camera pans; this is not automatic court recognition. Changing region resets IDs.</small>
 </details>
-<details id="snapshotDetails"><summary>Last scanned frame · exact overlay</summary><small id="snapshotInfo">No scan yet.</small><canvas id="snapshot" class="snapshot" hidden aria-label="Last analyzed video frame with detection boxes"></canvas></details>
-<div class="assign-panel"><strong>Assign a visible track</strong><div id="trackList" class="track-list"></div>
+<details id="snapshotDetails" open><summary>Last scanned frame · exact overlay</summary><small id="snapshotInfo">No scan yet.</small><canvas id="snapshot" class="snapshot" hidden aria-label="Last analyzed video frame with detection boxes"></canvas></details>
+<div class="assign-panel"><strong>Assign a visible track</strong><p><small>Pause or stop tracking, then tap a box in the exact snapshot above. Choose the roster slot and tap Assign. A lost track never automatically inherits a name from another ID. Long gaps or weak matches remove a previous assignment.</small></p><div id="trackList" class="track-list"></div>
 <label>Visible ID <select id="trackSelect"><option value="">Select an ID</option></select></label>
 <label>Roster slot <select id="assignSlot"></select></label>
 <label>Optional jersey # or nickname <input id="assignLabel" maxlength="24" placeholder="e.g. #12"></label>
@@ -59,24 +67,24 @@ const overlay=$('overlay'), analyzeBtn=$('analyze'), nextScanBtn=$('nextScan'), 
 const frame=document.createElement('canvas'), frameCtx=frame.getContext('2d',{willReadFrequently:true});
 const snap=$('snapshot'), snapCtx=snap.getContext('2d'), acceptedFrame=document.createElement('canvas');
 let detector=null,loading=null,busy=false,generation=0,analyzed=null,tracking=false,timer=null,selectedId=null,trackId=1;
-let tracks=[],assignments=new Map(),scanCount=0,scanTimes=[];
+let tracks=[],assignments=new Map(),scanCount=0,scanTimes=[];let restoringSameClip=false;let courtPoly=[],uniformSamples={Irish:[],Opponent:[]},setupMode=null,setupPoints=[];
 const colors={'Irish':'#78844c','Opponent':'#fff','Uncertain':'#facc15'};
 const regionKeys=['Left','Right','Top','Bottom'];
 function aiStatus(s){$('aiStatus').textContent=s}
-function region(){return {enabled:$('regionEnabled').checked,left:+$('regionLeft').value/100,right:+$('regionRight').value/100,top:+$('regionTop').value/100,bottom:+$('regionBottom').value/100}}
+function region(){if(courtPoly.length>=3){const xs=courtPoly.map(p=>p[0]),ys=courtPoly.map(p=>p[1]);return {enabled:true,poly:courtPoly,left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)}}return {enabled:$('regionEnabled').checked,left:+$('regionLeft').value/100,right:+$('regionRight').value/100,top:+$('regionTop').value/100,bottom:+$('regionBottom').value/100}}
 function aiButtons(){updateOcrButtons();const ready=video.readyState>=2&&!video.seeking;analyzeBtn.disabled=nextScanBtn.disabled=busy||!ready||tracking&&!video.paused;
 $('startTrack').disabled=!ready||tracking;$('stopTrack').disabled=!tracking;$('resetTrack').disabled=!ready;clearBtn.disabled=!analyzed&&!busy;
 const id=Number($('trackSelect').value),exists=!!analyzed?.people.some(p=>p.id===id);
 $('assignTrack').disabled=!exists;$('unassignTrack').disabled=!exists||!assignments.has(id);$('useTrack').disabled=!exists||!assignments.has(id)}
 function clearBoxes(message){generation++;clearOcr();$('ballStatus').textContent='No ball scan yet.';analyzed=null;selectedId=null;snap.hidden=true;$('snapshotInfo').textContent='No scan yet.';for(const id of ['countAll','countOrange','countOther','countUnknown'])$(id).textContent='–';$('metricLag').textContent='–';$('metricActive').textContent='0';renderTrackList();paintLive();if(message)aiStatus(message);aiButtons()}
-function resetIdentities(message){tracks=[];assignments.clear();clearBoxes(message);$('assignLabel').value='';$('assignFeedback').textContent='IDs reset. Reassign visible players as needed.'}
+function resetIdentities(message){$('metricNew').textContent='0';$('metricRetained').textContent='0';tracks=[];assignments.clear();clearBoxes(message);$('assignLabel').value='';$('assignFeedback').textContent='IDs reset. Reassign visible players as needed.'}
 function updateRegion(changed){
  let a=+$('regionLeft').value,b=+$('regionRight').value,c=+$('regionTop').value,d=+$('regionBottom').value;
  if(b-a<5){if(changed==='Left')a=b-5;else b=a+5}if(d-c<5){if(changed==='Top')c=d-5;else d=c+5}
  a=Math.max(0,a);b=Math.min(100,b);c=Math.max(0,c);d=Math.min(100,d);
  for(const [k,v] of [['Left',a],['Right',b],['Top',c],['Bottom',d]]){$('region'+k).value=v;$(k.toLowerCase()+'Val').value=v+'%';$('region'+k).disabled=!$('regionEnabled').checked}
 }
-function changeRegion(changed){updateRegion(changed);resetIdentities('Court region changed; next scan creates new IDs.');schedule(0)}
+function changeRegion(changed){courtPoly=[];updateRegion(changed);resetIdentities('Court region changed; next scan creates new IDs.');schedule(0)}
 $('regionEnabled').addEventListener('change',()=>changeRegion());
 for(const k of regionKeys)$('region'+k).addEventListener('input',()=>changeRegion(k));
 $('regionReset').addEventListener('click',()=>{$('regionEnabled').checked=false;for(const [k,v] of [['Left',0],['Right',100],['Top',0],['Bottom',100]])$('region'+k).value=v;changeRegion()});
@@ -101,7 +109,7 @@ const palette={
 function hsv(r,g,b){const m=Math.max(r,g,b),n=Math.min(r,g,b),d=m-n;let h=0;if(d){h=m===r?60*(g-b)/d:m===g?60*(2+(b-r)/d):60*(4+(r-g)/d);h=(h+360)%360}return [h,m?d/m:0,m/255]}
 function colorVote(key,h,s,v){
  switch(key){
- case 'olive':return h>=40&&h<=112&&s>=.10&&s<=.80&&v>=.10&&v<=.72;
+ case 'olive':return h>=35&&h<=125&&s>=.065&&s<=.80&&v>=.075&&v<=.65;
  case 'white':return s<=.26&&v>=.34;
  case 'orange':return h>=9&&h<=42&&s>=.32&&v>=.32;
  case 'black':return v<=.23&&s<=.45;
@@ -115,14 +123,17 @@ function colorVote(key,h,s,v){
  }
 }
 function classifyTop(ctx,box,width,height){
- const [x,y,w,h]=box,x0=Math.max(0,Math.floor(x+w*.23)),x1=Math.min(width,Math.ceil(x+w*.77)),y0=Math.max(0,Math.floor(y+h*.18)),y1=Math.min(height,Math.ceil(y+h*.55));
+ const [x,y,w,h]=box,x0=Math.max(0,Math.floor(x+w*.30)),x1=Math.min(width,Math.ceil(x+w*.70)),y0=Math.max(0,Math.floor(y+h*.23)),y1=Math.min(height,Math.ceil(y+h*.53));
  if(x1-x0<4||y1-y0<5)return {label:'Uncertain',ratio:0};
  const home=$('homeColor').value,away=$('awayColor').value;if(home===away)return {label:'Uncertain',ratio:0};
  const {data}=ctx.getImageData(x0,y0,x1-x0,y1-y0);let a=0,b=0,total=0;
- for(let i=0;i<data.length;i+=4){const [h,s,v]=hsv(data[i],data[i+1],data[i+2]);a+=colorVote(home,h,s,v);b+=colorVote(away,h,s,v);total++}
+ const stride=4*Math.max(1,Math.floor(data.length/4/800));for(let i=0;i<data.length;i+=stride){const [h,s,v]=hsv(data[i],data[i+1],data[i+2]);const rgb=[data[i],data[i+1],data[i+2]],ha=uniformSamples.Irish,aa=uniformSamples.Opponent;
+ const da=ha.length?Math.min(...ha.map(c=>uniformDistance(rgb,c))):Infinity,db=aa.length?Math.min(...aa.map(c=>uniformDistance(rgb,c))):Infinity;
+ if(da<.23||db<.23){if(da+.065<db)a++;else if(db+.065<da)b++;}else{a+=colorVote(home,h,s,v);b+=colorVote(away,h,s,v)}total++}
  const ar=a/total,br=b/total;
- return {label:ar>=.23&&ar-br>=.15?'Irish':br>=.30&&br-ar>=.15?'Opponent':'Uncertain',ratio:Math.max(ar,br)};
+ return {label:ar>=.20&&ar-br>=.10?'Irish':br>=.26&&br-ar>=.11?'Opponent':'Uncertain',ratio:Math.max(ar,br)};
 }
+function uniformDistance(a,b){const sa=a.reduce((x,y)=>x+y,0)+1,sb=b.reduce((x,y)=>x+y,0)+1;const chrom=Math.hypot(...a.map((n,i)=>(n/sa-b[i]/sb)))*2.8;const light=Math.abs(Math.log((sa+30)/(sb+30)))*.34;return chrom+light}
 // Compact appearance histogram: upper and lower clothing, coarse color buckets.
 function appearance(ctx,box,w,h){
  const [x,y,bw,bh]=box, hist=[];
@@ -142,32 +153,42 @@ const center=b=>[b[0]+b[2]/2,b[1]+b[3]/2];
 function iou(a,b){const x=Math.max(a[0],b[0]),y=Math.max(a[1],b[1]),r=Math.min(a[0]+a[2],b[0]+b[2]),bt=Math.min(a[1]+a[3],b[1]+b[3]);const i=Math.max(0,r-x)*Math.max(0,bt-y);return i/Math.max(1,a[2]*a[3]+b[2]*b[3]-i)}
 function matchCost(tr,d,t,w,h){
  const dt=Math.max(.03,t-tr.time),a=tr.bbox,b=d.bbox,ac=center(a),bc=center(b);
- const pred=[a[0]+tr.vx*Math.min(dt,.65),a[1]+tr.vy*Math.min(dt,.65),a[2],a[3]];
- const pc=center(pred),dist=Math.hypot(pc[0]-bc[0],pc[1]-bc[1]),gate=Math.min(w*.23,Math.max(24,(a[3]+b[3])*.65)+dt*w*.065);
- const size=Math.max(a[3],b[3])/Math.max(1,Math.min(a[3],b[3]));
- if(dist>gate||size>2.8)return Infinity;
+ const pred=[a[0]+tr.vx*Math.min(dt,1.3),a[1]+tr.vy*Math.min(dt,1.3),a[2],a[3]];
+ const pc=center(pred),dist=Math.min(Math.hypot(pc[0]-bc[0],pc[1]-bc[1]),Math.hypot(ac[0]-bc[0],ac[1]-bc[1])*.98);
+ const gate=Math.min(w*.20,Math.max(22,(a[3]+b[3])*.70)+dt*w*.075),size=Math.max(a[3],b[3])/Math.max(1,Math.min(a[3],b[3]));
+ if(dist>gate||size>2.5)return Infinity;
  const app=tr.hist.reduce((s,v,i)=>s+Math.abs(v-d.hist[i]),0)/4;
  const conflict=tr.team!==d.team&&tr.team!=='Uncertain'&&d.team!=='Uncertain';
- if(conflict&&app>.42)return Infinity;
- return .40*dist/gate+.29*app+.18*(1-iou(pred,b))+.10*Math.min(1,Math.abs(Math.log(size)))+(conflict?.18:0)+.04*Math.max(0,tr.missed);
+ if(conflict&&app>.47)return Infinity;
+ return .43*dist/gate+.27*app+.13*(1-Math.max(iou(pred,b),iou(a,b)))+.10*Math.min(1,Math.abs(Math.log(size)))+(conflict?.18:0)+.045*Math.min(5,tr.missed);
 }
-// Deterministic one-to-one association of candidate pairs, favoring best global costs.
-// Unmatched tracks may reappear during a short occlusion; never reuse expired IDs.
+// Hungarian global minimum-cost assignment. Dummy columns let tracks remain unmatched.
+function optimalPairs(matrix){
+ const n=matrix.length;if(!n)return [];const m=matrix[0].length,u=Array(n+1).fill(0),v=Array(m+1).fill(0),p=Array(m+1).fill(0),way=Array(m+1).fill(0);
+ for(let i=1;i<=n;i++){p[0]=i;let j0=0,min=Array(m+1).fill(Infinity),used=Array(m+1).fill(false);do{used[j0]=true;let i0=p[j0],delta=Infinity,j1=0;for(let j=1;j<=m;j++)if(!used[j]){const cur=matrix[i0-1][j-1]-u[i0]-v[j];if(cur<min[j]){min[j]=cur;way[j]=j0}if(min[j]<delta){delta=min[j];j1=j}}for(let j=0;j<=m;j++)if(used[j]){u[p[j]]+=delta;v[j]-=delta}else min[j]-=delta;j0=j1}while(p[j0]!==0);do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0)}
+ return p.slice(1).flatMap((i,j)=>i?[[i-1,j]]:[]);
+}
 function associate(detections,t,w,h){
- tracks=tracks.filter(tr=>t>=tr.time-.05&&t-tr.time<=2.6&&tr.missed<=5);
- const pairs=[];for(let i=0;i<tracks.length;i++)for(let j=0;j<detections.length;j++){const cost=matchCost(tracks[i],detections[j],t,w,h);if(cost<.74)pairs.push({i,j,cost})}
- pairs.sort((a,b)=>a.cost-b.cost||a.i-b.i||a.j-b.j);
+ tracks=tracks.filter(tr=>t>=tr.time-.05&&t-tr.time<=4.0&&tr.missed<=6);
+ const matrix=tracks.map(tr=>[...detections.map(d=>Math.min(10,matchCost(tr,d,t,w,h))),...tracks.map(()=>.76)]);
  const usedT=new Set(),usedD=new Set(),result=[];
- for(const {i,j} of pairs){if(usedT.has(i)||usedD.has(j))continue;usedT.add(i);usedD.add(j);const tr=tracks[i],d=detections[j],a=center(tr.bbox),b=center(d.bbox),dt=Math.max(.05,t-tr.time);
- tr.vx=.45*tr.vx+.55*(b[0]-a[0])/dt;tr.vy=.45*tr.vy+.55*(b[1]-a[1])/dt;tr.bbox=d.bbox;tr.hist=tr.hist.map((v,k)=>v*.65+d.hist[k]*.35);tr.team=d.team==='Uncertain'?tr.team:d.team;tr.missed=0;tr.time=t;tr.hits++;
- result.push({...d,id:tr.id,hits:tr.hits});}
+ for(const [i,j] of optimalPairs(matrix)){if(j>=detections.length||matrix[i][j]>=.76)continue;usedT.add(i);usedD.add(j);
+ const tr=tracks[i],d=detections[j],a=center(tr.bbox),b=center(d.bbox),dt=Math.max(.05,t-tr.time);
+ // Discard a manual assignment after an ambiguous long gap, rather than silently carrying a name to a different player.
+ if(tr.missed>=2||matrix[i][j]>.63)assignments.delete(tr.id);
+ const maxSpeed=w*.6;tr.vx=Math.max(-maxSpeed,Math.min(maxSpeed,.60*tr.vx+.40*(b[0]-a[0])/dt));tr.vy=Math.max(-maxSpeed,Math.min(maxSpeed,.60*tr.vy+.40*(b[1]-a[1])/dt));tr.bbox=d.bbox;tr.hist=tr.hist.map((v,k)=>v*.76+d.hist[k]*.24);
+ tr.votes=tr.votes.map(x=>x*.83);if(d.team!=='Uncertain')tr.votes[d.team==='Irish'?0:1]+=1;
+ tr.team=tr.votes[0]-tr.votes[1]>.55?'Irish':tr.votes[1]-tr.votes[0]>.55?'Opponent':'Uncertain';tr.missed=0;tr.time=t;tr.hits++;
+ result.push({...d,team:tr.team,id:tr.id,hits:tr.hits});}
  tracks.forEach((tr,i)=>{if(!usedT.has(i))tr.missed++});
- detections.forEach((d,j)=>{if(usedD.has(j))return;const tr={id:trackId++,bbox:d.bbox,hist:d.hist,team:d.team,time:t,vx:0,vy:0,missed:0,hits:1};tracks.push(tr);result.push({...d,id:tr.id,hits:1})});
- tracks=tracks.filter(tr=>tr.missed<=5);const active=new Set(tracks.map(tr=>tr.id));for(const id of assignments.keys())if(!active.has(id))assignments.delete(id);
+ detections.forEach((d,j)=>{if(usedD.has(j))return;const tr={id:trackId++,bbox:d.bbox,hist:d.hist,team:d.team,votes:[d.team==='Irish'?1:0,d.team==='Opponent'?1:0],time:t,vx:0,vy:0,missed:0,hits:1};tracks.push(tr);result.push({...d,id:tr.id,hits:1})});
+ tracks=tracks.filter(tr=>tr.missed<=6);const active=new Set(tracks.map(tr=>tr.id));for(const id of assignments.keys())if(!active.has(id))assignments.delete(id);
+ $('metricNew').textContent=detections.length-usedD.size;$('metricRetained').textContent=usedD.size;
  return result.sort((a,b)=>a.id-b.id);
 }
-function inside(p,r,w,h){return !r.enabled||((p.bbox[0]+p.bbox[2]/2)/w>=r.left&&(p.bbox[0]+p.bbox[2]/2)/w<=r.right&&(p.bbox[1]+p.bbox[3])/h>=r.top&&(p.bbox[1]+p.bbox[3])/h<=r.bottom)}
-function drawRegion(ctx,w,h){const r=region();if(!r.enabled)return;ctx.save();ctx.strokeStyle='#38bdf8';ctx.lineWidth=Math.max(2,w/350);ctx.setLineDash([8,6]);ctx.strokeRect(r.left*w,r.top*h,(r.right-r.left)*w,(r.bottom-r.top)*h);ctx.restore()}
+function pointInPoly(x,y,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [a,b]=poly[i],[c,d]=poly[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside}return inside}
+function inside(p,r,w,h){if(r.poly){const [x,y,bw,bh]=p.bbox;return pointInPoly((x+bw/2)/w,(y+bh)/h,r.poly)}return !r.enabled||((p.bbox[0]+p.bbox[2]/2)/w>=r.left&&(p.bbox[0]+p.bbox[2]/2)/w<=r.right&&(p.bbox[1]+p.bbox[3])/h>=r.top&&(p.bbox[1]+p.bbox[3])/h<=r.bottom)}
+function drawRegion(ctx,w,h){const r=region();if(!r.enabled)return;ctx.save();ctx.strokeStyle='#38bdf8';ctx.lineWidth=Math.max(2,w/350);ctx.setLineDash([8,6]);if(r.poly){ctx.beginPath();r.poly.forEach(([x,y],i)=>i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));ctx.closePath();ctx.stroke()}else ctx.strokeRect(r.left*w,r.top*h,(r.right-r.left)*w,(r.bottom-r.top)*h);ctx.restore()}
 function drawBoxes(ctx,people,w,h){
  const font=Math.max(13,w/66);ctx.font='bold '+font+'px system-ui';ctx.lineWidth=Math.max(2,w/350);
  for(const p of people){const [x,y,bw,bh]=p.bbox;const color=colors[p.team],assignment=assignments.get(p.id);ctx.strokeStyle=color;ctx.lineWidth=p.id===selectedId?Math.max(4,w/170):Math.max(2,w/350);ctx.strokeRect(x,y,bw,bh);
@@ -269,7 +290,7 @@ video.addEventListener('timeupdate',paintLive);
 video.addEventListener('seeking',()=>{clearTimeout(timer);timer=null;resetIdentities('Video moved; IDs reset.');aiButtons()});
 video.addEventListener('seeked',()=>{aiButtons();paintLive();schedule(0)});
 video.addEventListener('ended',()=>stopTracking('Tracking finished · video ended'));
-function newClip(){stopTracking();tracks=[];assignments.clear();trackId=1;scanCount=0;scanTimes=[];for(const k of ['metricMs','metricFps','metricBackend'])$(k).textContent='–';$('metricScans').textContent='0';clearBoxes('Import a video to enable AI analysis.');aiButtons()}
+function newClip(event){if(event?.type==='emptied'&&restoringSameClip){stopTracking('Tracking off · playback recovery');resetIdentities('Playback recovered. Reassign IDs before logging.');return}$('metricNew').textContent='0';$('metricRetained').textContent='0';courtPoly=[];setupMode=null;setupPoints=[];uniformSamples={Irish:[],Opponent:[]};$('setupFrame').hidden=true;updateSetupControls();updateSampleNote();$('courtNote').textContent='No custom court outline for this clip.';stopTracking();tracks=[];assignments.clear();trackId=1;scanCount=0;scanTimes=[];for(const k of ['metricMs','metricFps','metricBackend'])$(k).textContent='–';$('metricScans').textContent='0';clearBoxes('Import a video to enable AI analysis.');aiButtons()}
 video.addEventListener('emptied',newClip);
 $('file').addEventListener('change',newClip);
 video.addEventListener('error',()=>{stopTracking();resetIdentities('Video unavailable. Import a playable file.')});
@@ -280,7 +301,7 @@ let storedColors={};try{storedColors=JSON.parse(localStorage.getItem('irish-colo
 $('homeColor').value=palette[storedColors.home]?storedColors.home:'olive';$('awayColor').value=palette[storedColors.away]?storedColors.away:'white';
 function syncColors(){const h=$('homeColor').value,a=$('awayColor').value;colors.Irish=palette[h].hex;colors.Opponent=palette[a].hex;$('homeSwatch').style.background=colors.Irish;$('awaySwatch').style.background=colors.Opponent;$('colorFeedback').textContent=h===a?'Choose contrasting uniforms. All color guesses are uncertain while both colors match.':palette[h].name+' vs. '+palette[a].name+' · color guesses only';try{localStorage.setItem('irish-colors-v05',JSON.stringify({home:h,away:a}))}catch(e){}}
 syncColors();
-for(const id of ['homeColor','awayColor','detectMode','ballEnabled','ballThreshold'])$(id).addEventListener('change',()=>{syncColors();$('ballThresholdVal').value=Math.round(+$('ballThreshold').value*100)+'%';resetIdentities('Scan settings changed; analyze again.');schedule(0)});
+for(const id of ['homeColor','awayColor','detectMode','ballEnabled','ballThreshold'])$(id).addEventListener('change',()=>{if(id==='homeColor'||id==='awayColor'){uniformSamples={Irish:[],Opponent:[]};updateSampleNote()}syncColors();$('ballThresholdVal').value=Math.round(+$('ballThreshold').value*100)+'%';resetIdentities('Scan settings changed; analyze again.');schedule(0)});
 function renderRosterEditor(){const root=$('rosterRows');root.replaceChildren();roster.forEach((r,i)=>{const row=document.createElement('div');row.className='roster-row';const label=document.createElement('span');label.textContent='Slot '+(i+1);const num=document.createElement('input');num.id='rosterNum'+i;num.maxLength=2;num.inputMode='numeric';num.placeholder='#';num.setAttribute('aria-label','Slot '+(i+1)+' jersey number');num.value=r.number;const name=document.createElement('input');name.id='rosterName'+i;name.maxLength=32;name.placeholder='Private nickname';name.setAttribute('aria-label','Slot '+(i+1)+' nickname');name.value=r.name;row.append(label,num,name);root.append(row)})}
 renderRosterEditor();
 $('saveRoster').addEventListener('click',()=>{const next=roster.map((_,i)=>({number:$('rosterNum'+i).value.trim(),name:$('rosterName'+i).value.trim()}));const nums=next.map(r=>r.number).filter(Boolean);if(nums.some(n=>!/^\d{1,2}$/.test(n))||new Set(nums.map(Number)).size!==nums.length){$('rosterStatus').textContent='Use unique 1–2 digit jersey numbers, or leave blank.';return}roster=next;try{localStorage.setItem('irish-roster-v05',JSON.stringify(roster));$('rosterStatus').textContent='Saved on this browser. No roster was uploaded.'}catch(e){$('rosterStatus').textContent='Saved for this session only (browser storage unavailable).'}fillPlayers($('player'));fillPlayers($('assignSlot'));render();renderTrackList();paintLive();if(analyzed)renderSnapshot();updateOcrButtons()});
@@ -291,7 +312,7 @@ function mergePredictions(list){const out=[];for(const p of list.sort((a,b)=>b.s
 async function detectFocused(model,img,r,threshold,token){
  const min=$('ballEnabled').checked?Math.min(threshold,+$('ballThreshold').value):threshold;
  if($('detectMode').value==='full')return model.detect(img,60,min);
- const w=img.width,h=img.height,x0=Math.max(0,Math.floor(w*(r.enabled?r.left:0))),x1=Math.min(w,Math.ceil(w*(r.enabled?r.right:1))),y0=Math.max(0,Math.floor(h*(r.enabled?r.top:.20))),y1=Math.min(h,Math.ceil(h*(r.enabled?r.bottom:.90)));
+ const w=img.width,h=img.height,x0=Math.max(0,Math.floor(w*(r.enabled?Math.max(0,r.left-(r.poly?.05:0)):0))),x1=Math.min(w,Math.ceil(w*(r.enabled?Math.min(1,r.right+(r.poly?.05:0)):1))),y0=Math.max(0,Math.floor(h*(r.enabled?Math.max(0,r.top-(r.poly?.24:0)):.20))),y1=Math.min(h,Math.ceil(h*(r.enabled?Math.min(1,r.bottom+(r.poly?.03:0)):.90)));
  const cw=Math.max(2,Math.ceil((x1-x0)*.58)),ch=Math.max(2,y1-y0),all=[];
  for(const x of [x0,Math.max(x0,x1-cw)]){if(token!==generation)return [];tile.width=cw;tile.height=ch;tileCtx.drawImage(img,x,y0,cw,ch,0,0,cw,ch);const result=await model.detect(tile,60,min);for(const p of result){const b=p.bbox;all.push({...p,bbox:[Math.max(0,b[0]+x),Math.max(0,b[1]+y0),b[2],b[3]]})}}
  return mergePredictions(all);
@@ -312,7 +333,7 @@ function pickCropPoint(x,y){if(!cropAnchor){cropAnchor=[x,y];$('ocrStatus').text
 $('cropNumber').addEventListener('click',()=>{video.pause();clearOcr();cropPicking=true;$('snapshotDetails').open=true;$('ocrStatus').textContent='Tap the first corner of the jersey number on the exact snapshot.';renderSnapshot();updateOcrButtons();$('snapshot').scrollIntoView({block:'center'})});
 $('cancelCrop').addEventListener('click',()=>{clearOcr();renderSnapshot();updateOcrButtons()});
 function previewCrop(){const r=getCrop();if(!r)return false;const [x,y,w,h]=r;const x0=Math.max(0,x),y0=Math.max(0,y),x1=Math.min(acceptedFrame.width,x+w),y1=Math.min(acceptedFrame.height,y+h);if(x1-x0<5||y1-y0<5)return false;
- const scale=Math.min(10,Math.max(1,160/(y1-y0)),480/Math.max(1,x1-x0));ocrCrop.width=Math.max(1,Math.round((x1-x0)*scale));ocrCrop.height=Math.max(1,Math.round((y1-y0)*scale));ocrCtx.drawImage(acceptedFrame,x0,y0,x1-x0,y1-y0,0,0,ocrCrop.width,ocrCrop.height);ocrCrop.hidden=false;return true}
+ const scale=Math.min(12,Math.max(1,260/(y1-y0)),720/Math.max(1,x1-x0));ocrCrop.width=Math.max(1,Math.round((x1-x0)*scale));ocrCrop.height=Math.max(1,Math.round((y1-y0)*scale));ocrCtx.imageSmoothingEnabled=true;ocrCtx.imageSmoothingQuality="high";ocrCtx.drawImage(acceptedFrame,x0,y0,x1-x0,y1-y0,0,0,ocrCrop.width,ocrCrop.height);ocrCrop.hidden=false;return true}
 function ocrInput(invert){const c=document.createElement('canvas'),pad=14;c.width=ocrCrop.width+pad*2;c.height=ocrCrop.height+pad*2;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(ocrCrop,pad,pad);const d=ctx.getImageData(pad,pad,ocrCrop.width,ocrCrop.height);let min=255,max=0;for(let i=0;i<d.data.length;i+=4){const a=.299*d.data[i]+.587*d.data[i+1]+.114*d.data[i+2];min=Math.min(min,a);max=Math.max(max,a)}for(let i=0;i<d.data.length;i+=4){let a=(.299*d.data[i]+.587*d.data[i+1]+.114*d.data[i+2]-min)*255/Math.max(20,max-min);if(invert)a=255-a;d.data[i]=d.data[i+1]=d.data[i+2]=Math.max(0,Math.min(255,a))}ctx.putImageData(d,pad,pad);return c}
 async function readNumber(){
  if(ocrBusy||!analyzed||!getCrop()||!previewCrop())return;
@@ -327,9 +348,9 @@ async function readNumber(){
   if(token!==ocrToken)return;
   await worker.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7',user_defined_dpi:'300'});
   let best=null;
-  for(const invert of [false,true]){const {data}=await worker.recognize(ocrInput(invert));const text=data.text.trim().replace(/\s+/g,'');if(/^\d{1,2}$/.test(text)&&(!best||data.confidence>best.confidence))best={number:text,confidence:data.confidence};if(best&&best.confidence>=75)break;if(token!==ocrToken)return}
+  for(const [mode,invert] of [['7',false],['7',true],['10',false],['10',true]]){await worker.setParameters({tessedit_pageseg_mode:mode});const {data}=await worker.recognize(ocrInput(invert));const text=data.text.trim().replace(/\s+/g,'');if(/^\d{1,2}$/.test(text)&&(!best||data.confidence>best.confidence))best={number:text,confidence:data.confidence};if(best&&best.confidence>=75)break;if(token!==ocrToken)return}
   if(token!==ocrToken)return;
-  if(best&&best.confidence>=25){ocrSuggestion=best;const i=rosterMatch();$('ocrStatus').textContent='Possible #'+best.number+' · OCR confidence '+Math.round(best.confidence)+'%. '+(i>=0?'Roster match: '+displayPlayer(players[i])+'. Verify visually.':'No saved roster match. Verify visually.')}
+  if(best&&best.confidence>=50){ocrSuggestion=best;const i=rosterMatch();$('ocrStatus').textContent='Possible #'+best.number+' · OCR confidence '+Math.round(best.confidence)+'%. '+(i>=0?'Roster match: '+displayPlayer(players[i])+'. Verify visually.':'No saved roster match. Verify visually.')}
   else $('ocrStatus').textContent='No reliable number found. Crop tightly or try a clearer frame. Enter the number manually if needed.';
  }catch(e){if(token===ocrToken)$('ocrStatus').textContent='OCR unavailable: '+(e.message||String(e))+'. Manual assignment still works.'}
  finally{clearTimeout(timeout);if(worker)await worker.terminate().catch(()=>{});ocrBusy=false;updateOcrButtons()}
@@ -347,7 +368,7 @@ function syncMedia(){
  const info=video.error?'Media error '+video.error.code+(video.error.message?' · '+video.error.message:''):mediaNote||(video.paused?'Paused':video.readyState<3?'Buffering':'Playing');
  mediaDetails.textContent=info+' · '+(video.videoWidth?video.videoWidth+'×'+video.videoHeight+' · ':'')+'position '+fmt(video.currentTime||0)+' · ready '+video.readyState+(sourceFile?' · '+(sourceFile.size/1048576).toFixed(0)+' MB':'')+(video.getVideoPlaybackQuality?' · frames '+video.getVideoPlaybackQuality().totalVideoFrames:'');
 }
-$('file').addEventListener('change',()=>{sourceFile=$('file').files[0]||sourceFile;mediaNote='';restoreAt=null;syncMedia()});
+$('file').addEventListener('change',()=>{sourceFile=$('file').files[0]||sourceFile;mediaNote='';restoreAt=null;restoringSameClip=false;syncMedia()});
 playToggle.addEventListener('click',async()=>{
  if(!video.getAttribute('src'))return;
  if(!video.paused&&!video.ended){video.pause();return}
@@ -357,14 +378,28 @@ recoverVideo.addEventListener('click',()=>{
  if(!sourceFile)return;
  const target=Number.isFinite(video.currentTime)?video.currentTime:0;
  stopTracking('Tracking off · playback recovery');video.pause();
- const old=url;url=URL.createObjectURL(sourceFile);restoreAt=target;mediaNote='Reloading local video…';
+ const old=url;restoringSameClip=true;url=URL.createObjectURL(sourceFile);restoreAt=target;mediaNote='Reloading local video…';
  video.src=url;video.load();if(old)URL.revokeObjectURL(old);syncMedia();
 });
-video.addEventListener('loadedmetadata',()=>{if(restoreAt!==null){const t=restoreAt;restoreAt=null;if(Number.isFinite(video.duration))video.currentTime=Math.min(t,Math.max(0,video.duration-.1))}mediaNote='';syncMedia()});
+video.addEventListener('loadedmetadata',()=>{if(restoreAt!==null){const t=restoreAt;restoreAt=null;restoringSameClip=false;if(Number.isFinite(video.duration))video.currentTime=Math.min(t,Math.max(0,video.duration-.1))}mediaNote='';syncMedia()});
 for(const [event,label] of [['playing',''],['play','Starting playback…'],['pause','Paused'],['waiting','Waiting for video data'],['stalled','Media loading stalled'],['error','Media error'],['ended','Video ended'],['seeking','Seeking'],['seeked',''],['loadeddata',''],['canplay','']])video.addEventListener(event,()=>{mediaNote=label;watchTime=video.currentTime;watchAt=performance.now();lastFrames=null;frameAt=watchAt;syncMedia()});
 setInterval(()=>{if(document.hidden||!video.getAttribute('src')||video.paused||video.seeking||video.ended)return;const now=performance.now();if(Math.abs(video.currentTime-watchTime)>.03){watchTime=video.currentTime;watchAt=now;if(mediaNote==='Playback clock stalled — try Pause/Play or Recover video')mediaNote=''}else if(now-watchAt>3500)mediaNote='Playback clock stalled — try Pause/Play or Recover video';const q=video.getVideoPlaybackQuality?.();if(q){const n=q.totalVideoFrames;if(lastFrames!==n){lastFrames=n;frameAt=now}else if(n>0&&now-frameAt>3500&&now-watchAt<1500)mediaNote='Clock moving but video frames stalled — try Recover video'}syncMedia()},1000);
 $('liveOverlay').addEventListener('change',paintLive);
 syncMedia();
 
+// Setup editor uses a separate paused frame; no inference or uploads needed.
+const setupCanvas=$('setupFrame'),setupRaw=document.createElement('canvas'),setupCtx=setupCanvas.getContext('2d');
+function updateSetupControls(){const available=!$('setupFrame').hidden;for(const id of ['beginCourt','sampleIrish','sampleOpponent'])$(id).disabled=!available;$('finishCourt').disabled=setupMode!=='court'||setupPoints.length<3}
+function updateSampleNote(){const note=$('sampleNote');note.replaceChildren(document.createTextNode('Irish: '+uniformSamples.Irish.length+' samples · Opponent: '+uniformSamples.Opponent.length+' samples'));for(const team of ['Irish','Opponent']){const a=uniformSamples[team].at(-1);if(a){const sw=document.createElement('span');sw.className='dot';sw.style.background='rgb('+a.join(',')+')';sw.style.marginLeft='8px';sw.title=team+' latest sampled color';note.append(sw)}} }
+function paintSetup(){if(setupCanvas.hidden)return;setupCtx.drawImage(setupRaw,0,0);const pts=setupMode==='court'?setupPoints:courtPoly;if(pts.length){setupCtx.strokeStyle='#38bdf8';setupCtx.fillStyle='#38bdf8';setupCtx.lineWidth=3;setupCtx.beginPath();pts.forEach(([x,y],i)=>i?setupCtx.lineTo(x*setupCanvas.width,y*setupCanvas.height):setupCtx.moveTo(x*setupCanvas.width,y*setupCanvas.height));if(pts.length>=3)setupCtx.closePath();setupCtx.stroke();pts.forEach(([x,y])=>{setupCtx.beginPath();setupCtx.arc(x*setupCanvas.width,y*setupCanvas.height,5,0,Math.PI*2);setupCtx.fill()})}}
+$('captureSetup').addEventListener('click',()=>{if(video.readyState<2){$('courtNote').textContent='Load a playable video first.';return}stopTracking('Tracking off · setup');video.pause();const scale=Math.min(1,1200/video.videoWidth);setupCanvas.width=setupRaw.width=Math.round(video.videoWidth*scale);setupCanvas.height=setupRaw.height=Math.round(video.videoHeight*scale);setupRaw.getContext('2d').drawImage(video,0,0,setupRaw.width,setupRaw.height);setupCanvas.hidden=false;setupMode=null;setupPoints=[];paintSetup();updateSetupControls();$('courtNote').textContent='Frame at '+fmt(video.currentTime)+' captured. Choose Mark court corners or sample jerseys.'});
+$('beginCourt').addEventListener('click',()=>{setupMode='court';setupPoints=[];paintSetup();updateSetupControls();$('courtNote').textContent='Tap 3–8 corners along the playable floor, in order.';setupCanvas.scrollIntoView({block:'center'})});
+$('finishCourt').addEventListener('click',()=>{if(setupMode!=='court'||setupPoints.length<3)return;let area=0;for(let i=0;i<setupPoints.length;i++){const a=setupPoints[i],b=setupPoints[(i+1)%setupPoints.length];area+=a[0]*b[1]-a[1]*b[0]}if(Math.abs(area)<.015){$('courtNote').textContent='Outline too small or crossed. Mark the corners in order again.';return}courtPoly=setupPoints.slice();setupMode=null;setupPoints=[];resetIdentities('Court outline saved. Analyze or start tracking.');paintSetup();updateSetupControls();$('courtNote').textContent='Custom court outline saved for this clip. Redraw when camera moves.'});
+$('clearCourt').addEventListener('click',()=>{courtPoly=[];setupPoints=[];setupMode=null;resetIdentities('Court outline cleared.');paintSetup();updateSetupControls();$('courtNote').textContent='No custom court outline. Optional rectangle still available.'});
+for(const [id,team] of [['sampleIrish','Irish'],['sampleOpponent','Opponent']])$(id).addEventListener('click',()=>{setupMode=team;setupPoints=[];paintSetup();updateSetupControls();$('sampleNote').textContent='Tap a plain '+team+' jersey patch on the setup image.'});
+$('clearSamples').addEventListener('click',()=>{uniformSamples={Irish:[],Opponent:[]};setupMode=null;resetIdentities('Uniform samples cleared.');updateSampleNote();updateSetupControls()});
+setupCanvas.addEventListener('click',e=>{const rect=setupCanvas.getBoundingClientRect(),x=Math.max(0,Math.min(.999,(e.clientX-rect.left)/rect.width)),y=Math.max(0,Math.min(.999,(e.clientY-rect.top)/rect.height));if(setupMode==='court'){if(setupPoints.length<8)setupPoints.push([x,y]);paintSetup();updateSetupControls();$('courtNote').textContent=setupPoints.length+' corners marked. Tap Save court outline when done.';return}if(setupMode==='Irish'||setupMode==='Opponent'){const cx=Math.floor(x*setupRaw.width),cy=Math.floor(y*setupRaw.height),r=2,x0=Math.max(0,cx-r),y0=Math.max(0,cy-r),d=setupRaw.getContext('2d').getImageData(x0,y0,Math.min(5,setupRaw.width-x0),Math.min(5,setupRaw.height-y0)).data;const channels=[[],[],[]];for(let k=0;k<d.length;k+=4)for(let j=0;j<3;j++)channels[j].push(d[k+j]);const med=channels.map(a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)]);uniformSamples[setupMode].push(med);if(uniformSamples[setupMode].length>12)uniformSamples[setupMode].shift();resetIdentities('Color sample added. Analyze again.');updateSampleNote();setupMode=null;updateSetupControls()}});
+$('setupZoom').addEventListener('change',()=>{setupCanvas.style.width=$('setupZoom').checked?'200%':'100%';setupCanvas.style.maxWidth='none'});
+updateSetupControls();updateSampleNote();
 renderTrackList();aiButtons();
 </script></html>
