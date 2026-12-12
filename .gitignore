@@ -1,0 +1,25 @@
+# Never commit private game footage, extracted frames, or player data.
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.csv
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.zip
+private-test/
+private-data/
+footage/
+upload/
+frames/
+test-assets/
+game-test/
+.env
+.env.*
+node_modules/
+__pycache__/
+.DS_Store
